@@ -1,26 +1,293 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────
+   THE SHELBY BETTING SHOP — Global Theme
+   ────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #0a0a0f;
+  --color-foreground: #e8e0d4;
+  --color-gold: #d4a853;
+  --color-gold-light: #f0d080;
+  --color-gold-dark: #a67c30;
+  --color-slate-deep: #0c0c14;
+  --color-slate-mid: #1a1a2e;
+  --color-slate-card: #16161f;
+  --color-smoke: #2a2a3a;
+  --color-blood: #8b1a1a;
+  --color-parchment: #f5e6c8;
+  --color-ink: #2c1810;
+  --font-heading: var(--font-playfair);
+  --font-ui: var(--font-oswald);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base ── */
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-ui), sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), serif;
+}
+
+/* ── Film Grain Overlay ── */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  animation: grain 0.5s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-2%, -3%);
+  }
+  30% {
+    transform: translate(3%, 2%);
+  }
+  50% {
+    transform: translate(-1%, 4%);
+  }
+  70% {
+    transform: translate(4%, -1%);
+  }
+  90% {
+    transform: translate(-3%, 3%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Smoke / Fog Effect ── */
+.smoke-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(42, 42, 58, 0.4) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(42, 42, 58, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(10, 10, 15, 0.6) 0%,
+      transparent 70%
+    );
+  animation: smoke-drift 12s ease-in-out infinite alternate;
+}
+
+@keyframes smoke-drift {
+  0% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0.6;
+    transform: translateY(5px);
+  }
+}
+
+/* ── Vintage Betting Slip Card ── */
+.betting-slip {
+  background: linear-gradient(145deg, #1c1c28 0%, #22222f 100%);
+  border: 1px solid rgba(212, 168, 83, 0.25);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.betting-slip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(212, 168, 83, 0.03) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.betting-slip:hover {
+  border-color: rgba(212, 168, 83, 0.5);
+  box-shadow:
+    0 0 20px rgba(212, 168, 83, 0.15),
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(212, 168, 83, 0.03);
+  transform: translateY(-2px);
+}
+
+.betting-slip.selected {
+  border-color: var(--color-gold);
+  box-shadow:
+    0 0 30px rgba(212, 168, 83, 0.2),
+    inset 0 0 30px rgba(212, 168, 83, 0.05);
+}
+
+/* ── Gold Glow Text ── */
+.text-glow {
+  text-shadow:
+    0 0 10px rgba(212, 168, 83, 0.3),
+    0 0 40px rgba(212, 168, 83, 0.1);
+}
+
+/* ── Vintage Ornamental Divider ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-gold-dark);
+  opacity: 0.5;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold-dark),
+    transparent
+  );
+}
+
+/* ── Contract / Telegram Parchment ── */
+.contract {
+  background: linear-gradient(
+    170deg,
+    #f5e6c8 0%,
+    #eddcb1 30%,
+    #e8d4a0 60%,
+    #f0dfc0 100%
+  );
+  color: #1e0f08;
+  position: relative;
+  font-family: var(--font-heading), serif;
+}
+
+.contract::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 28px,
+    rgba(44, 24, 16, 0.05) 28px,
+    rgba(44, 24, 16, 0.05) 29px
+  );
+  pointer-events: none;
+}
+
+/* ── Race Track ── */
+.race-lane {
+  background: linear-gradient(
+    to right,
+    rgba(26, 26, 46, 0.8),
+    rgba(26, 26, 46, 0.4)
+  );
+  border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+  box-shadow: inset 0 -1px 0 rgba(212, 168, 83, 0.06);
+}
+
+.finish-line {
+  background: repeating-linear-gradient(
+    0deg,
+    #d4a853 0px,
+    #d4a853 8px,
+    #0c0c14 8px,
+    #0c0c14 16px
+  );
+  width: 4px;
+}
+
+/* ── Button Styles ── */
+.btn-gold {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-dark),
+    var(--color-gold),
+    var(--color-gold-dark)
+  );
+  color: var(--color-slate-deep);
+  font-family: var(--font-ui), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-gold:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 0 30px rgba(212, 168, 83, 0.4);
+}
+
+/* ── Confetti Canvas ── */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-slate-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 3px;
 }
